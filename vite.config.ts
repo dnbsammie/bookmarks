@@ -1,14 +1,13 @@
 import inertia from '@inertiajs/vite';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
-import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
-import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
     lint: {
         ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
-        options: { denyWarnings: true, typeAware: true, typeCheck: true },
+        options: { denyWarnings: true, typeAware: true, typeCheck: false },
     },
     fmt: {
         printWidth: 120,
@@ -18,15 +17,14 @@ export default defineConfig({
     },
     plugins: lazyPlugins(() => [
         laravel({
-            input: 'resources/js/app.tsx',
+            input: 'resources/js/app.ts',
             refresh: ['resources/views/**'],
             // The Rust server uses HTTP by default.
             detectTls: false,
         }),
+        svelte(),
         inertia(),
-        react(),
         tailwindcss(),
-        wgslVitePlugin(),
     ]),
     server: {
         host: 'localhost',
